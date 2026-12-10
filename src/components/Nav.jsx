@@ -74,6 +74,7 @@ export default function Nav() {
           <button
             className="nav-toggle-nobi"
             type="button"
+            aria-label={open ? t('nav.close') : t('nav.menu')}
             aria-expanded={open}
             aria-controls="primary-nav"
             onClick={() => setOpen((v) => !v)}
