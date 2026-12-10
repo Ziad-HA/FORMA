@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import HomeHero from '../components/HomeHero'
 import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'motion/react'
 import { Arrow } from '../components/Arrow'
@@ -35,67 +36,13 @@ export default function Home() {
       <Payment />
       <TransformationsTeaser />
       <Feedback />
+      <Updates />
       <CtaGym />
     </>
   )
 }
 
-function Hero() {
-  return (
-    <section className="hero-nobi" id="top">
-      <div className="hero-bg" aria-hidden="true">
-        <img src="/images/hero-duo.jpg" alt="" fetchPriority="high" />
-      </div>
-      <div className="hero-overlay-nobi" aria-hidden="true" />
-      <div className="embers" aria-hidden="true">
-        {EMBERS.map((e, i) => (
-          <i key={i} style={e} />
-        ))}
-      </div>
-
-      <div className="hero-container-nobi">
-        <div className="tag-nobi rise" style={{ '--i': 0 }}>
-          <span className="red-dot" aria-hidden="true" />
-          {t('hero.eyebrow')}
-        </div>
-
-        <SplitText as="h1" trigger="load" delay={0.15} className="title-nobi" text={t('hero.title')} />
-
-        <p className="desc-nobi rise" style={{ '--i': 3 }}>
-          {t('hero.lede')}
-        </p>
-
-        <div className="actions-nobi rise" style={{ '--i': 4 }}>
-          <Link className="btn-main-nobi" to="/#packages">
-            {t('hero.join')} <Arrow />
-          </Link>
-          
-        </div>
-      </div>
-
-      <div className="scroll-cue-nobi rise-late" aria-hidden="true">
-        {t('hero.scroll')}
-        <i />
-      </div>
-
-      <div className="badge-nobi" aria-hidden="true">
-        <svg className="badge-ring" viewBox="0 0 120 120">
-          <defs>
-            <path id="badge-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
-          </defs>
-          <text>
-            <textPath href="#badge-circle" textLength="284" lengthAdjust="spacing">
-              NOBI COACH • NO EXCUSES •
-            </textPath>
-          </text>
-        </svg>
-        <svg className="badge-icon" viewBox="0 0 24 24">
-          <path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11" />
-        </svg>
-      </div>
-    </section>
-  )
-}
+function Hero() { return <HomeHero /> }
 
 function Stats() {
   return (
@@ -288,26 +235,34 @@ function TransformationsTeaser() {
 
 function Feedback() {
   return (
-    <section className="section" id="feedback">
+    <section className="section coach-empty-section" id="feedback">
       <div className="section-head">
-        <div>
-          <p className="eyebrow">{t('feedback.eyebrow')}</p>
-          <SplitText text={t('feedback.title')} />
-        </div>
+        <div><p className="eyebrow">REAL PEOPLE / REAL WORDS</p><SplitText text="CLIENT VOICES" /></div>
+        <p className="lede muted">This space is ready for genuine feedback from the people you coach. Add real words and permission-approved photos when you have them.</p>
       </div>
-      <RevealGroup className="feed-grid" stagger={0.15}>
-        {FEEDBACK.map((f) => (
-          <SpotCard className="feed-card" key={f.name}>
-            <span className="quote-mark" aria-hidden="true">
-              “
-            </span>
-            <p>{f.text}</p>
-            <p className="eyebrow" style={{ margin: 0 }}>
-              {f.name} — {f.role}
-            </p>
-          </SpotCard>
-        ))}
-      </RevealGroup>
+      <div className="coach-placeholder-grid">
+        {[1, 2, 3].map((n) => <article className="coach-placeholder" key={n}>
+          <span className="placeholder-index">0{n}</span><span className="placeholder-mark">“</span>
+          <p>YOUR CLIENT’S WORDS GO HERE</p><small>CLIENT NAME / PROGRAM</small>
+        </article>)}
+      </div>
+      <p className="coach-placeholder-note">PLACEHOLDER CONTENT — REPLACE WITH AUTHENTIC CLIENT REVIEWS</p>
+    </section>
+  )
+}
+
+function Updates() {
+  return (
+    <section className="section coach-empty-section" id="updates">
+      <div className="section-head">
+        <div><p className="eyebrow">THE WORK IN PROGRESS</p><SplitText text="LATEST UPDATES" /></div>
+        <p className="lede muted">A dedicated space for coaching updates, new programs, training insights and milestones. Ready for your next announcement.</p>
+      </div>
+      <div className="coach-updates-empty">
+        <span className="updates-cross">＋</span>
+        <div><b>YOUR NEXT UPDATE STARTS HERE</b><p>Drop in a training tip, a new service, a behind-the-scenes post or an announcement.</p></div>
+        <span className="updates-label">COMING FROM THE COACH</span>
+      </div>
     </section>
   )
 }
