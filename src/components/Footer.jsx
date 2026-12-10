@@ -69,7 +69,7 @@ export default function Footer() {
         </div>
       </div>
       <p className="footer-copy">
-        © {new Date().getFullYear()} FORMA. {t('footer.rights')}
+        © {new Date().getFullYear()} FORMA. {t('footer.rights')} Demo project with sample data.
       </p>
     </footer>
   )

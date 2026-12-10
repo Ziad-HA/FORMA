@@ -5,6 +5,7 @@ import { t } from '../text'
 
 // [route, copy key]. Hash links work from any page because ScrollManager (App.jsx) handles them.
 const LINKS = [
+  ['/#coach', 'nav.coach'],
   ['/#program', 'nav.features'],
   ['/#feedback', 'nav.feedback'],
   ['/#packages', 'nav.packages'],

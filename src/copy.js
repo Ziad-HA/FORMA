@@ -4,6 +4,7 @@ export const copy = {
   'meta.title': 'FORMA — Online Fitness Coaching',
 
   'nav.skip': 'Skip to content',
+  'nav.coach': 'Coach',
   'nav.features': 'Features',
   'nav.results': 'Results',
   'nav.feedback': 'Feedback',
@@ -169,7 +170,7 @@ export const copy = {
   'faq.cta.btn': 'Talk to a coach',
 
   'about.eyebrow': 'About me',
-  'about.h1': "Coaching built around\nyou.",
+  'about.h1': "Coaching built\naround you.",
   'about.lead':
     'Programming, nutrition and honest feedback on your technique — from a coach who actually knows your numbers.',
   'about.portrait': 'FORMA — Online coaching',

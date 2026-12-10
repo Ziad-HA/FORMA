@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import HomeHero from '../components/HomeHero'
+import CoachIntro from '../components/CoachIntro'
 import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'motion/react'
 import { Arrow } from '../components/Arrow'
@@ -19,25 +20,23 @@ const STEPS = ['s1', 's2', 's3', 's4']
 export default function Home() {
   return (
     <>
-      <Hero />
-      <Stats />
+      <HomeHero />
+      <CoachIntro />
+      <HowItWorks />
       <Technique />
       <Programs />
-      <HowItWorks />
+      <Stats />
+      <Feedback />
       <Packages />
       <Payment />
-      <Feedback />
-      <Updates />
       <CtaGym />
     </>
   )
 }
 
-function Hero() { return <HomeHero /> }
-
 function Stats() {
   return (
-    <section className="section" style={{ paddingBottom: 0 }}>
+    <section className="section" id="results">
       <Reveal className="impact" y={30}>
         <div className="impact-head">
           <div>
@@ -200,36 +199,28 @@ function Packages() {
   )
 }
 
+// Sample reviews for this demo project, not real clients.
+const REVIEWS = [
+  ['The plan fits my work shifts, so I finally stopped skipping weeks.', 'Strength program'],
+  ['Sending a video and getting clear notes back fixed my squat.', 'Technique reviews'],
+  ['The weekly check-in keeps me honest without feeling pushed.', 'Fat loss program'],
+]
+
 function Feedback() {
   return (
-    <section className="section coach-empty-section" id="feedback">
+    <section className="section" id="feedback">
       <div className="section-head">
-        <div><p className="eyebrow">REAL PEOPLE / REAL WORDS</p><SplitText text="CLIENT VOICES" /></div>
-        <p className="lede muted">This space is ready for genuine feedback from the people you coach. Add real words and permission-approved photos when you have them.</p>
+        <div><p className="eyebrow">{t('feedback.eyebrow')}</p><SplitText text={t('feedback.title')} /></div>
+        <p className="lede muted">Sample reviews, written for this demo project.</p>
       </div>
-      <div className="coach-placeholder-grid">
-        {[1, 2, 3].map((n) => <article className="coach-placeholder" key={n}>
-          <span className="placeholder-index">0{n}</span><span className="placeholder-mark">“</span>
-          <p>YOUR CLIENT’S WORDS GO HERE</p><small>CLIENT NAME / PROGRAM</small>
-        </article>)}
-      </div>
-      <p className="coach-placeholder-note">PLACEHOLDER CONTENT — REPLACE WITH AUTHENTIC CLIENT REVIEWS</p>
-    </section>
-  )
-}
-
-function Updates() {
-  return (
-    <section className="section coach-empty-section" id="updates">
-      <div className="section-head">
-        <div><p className="eyebrow">THE WORK IN PROGRESS</p><SplitText text="LATEST UPDATES" /></div>
-        <p className="lede muted">A dedicated space for coaching updates, new programs, training insights and milestones. Ready for your next announcement.</p>
-      </div>
-      <div className="coach-updates-empty">
-        <span className="updates-cross">＋</span>
-        <div><b>YOUR NEXT UPDATE STARTS HERE</b><p>Drop in a training tip, a new service, a behind-the-scenes post or an announcement.</p></div>
-        <span className="updates-label">COMING FROM THE COACH</span>
-      </div>
+      <RevealGroup className="review-grid" stagger={0.12}>
+        {REVIEWS.map(([quote, program], i) => (
+          <RevealItem as="figure" className="review" key={program}>
+            <blockquote>{quote}</blockquote>
+            <figcaption><b>Sample client {i + 1}</b><span>{program}</span></figcaption>
+          </RevealItem>
+        ))}
+      </RevealGroup>
     </section>
   )
 }

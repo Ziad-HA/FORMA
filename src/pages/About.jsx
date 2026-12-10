@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Arrow } from '../components/Arrow'
 import Reveal, { RevealGroup } from '../components/Reveal'
@@ -11,8 +10,6 @@ const VALUES = ['v1', 'v2', 'v3']
 const STEPS = ['s1', 's2', 's3', 's4']
 
 export default function About() {
-  const [noPhoto, setNoPhoto] = useState(false)
-
   return (
     <>
       <section className="page-hero">
@@ -37,17 +34,7 @@ export default function About() {
             </div>
           </div>
           <div className="portrait rise-late" style={{ '--i': 0 }}>
-            {/* Drop a coach photo at public/coach.jpg and it shows here automatically. */}
-            {noPhoto ? null : (
-              <img
-                src="/coach.jpg"
-                alt="FORMA coach"
-                onError={() => setNoPhoto(true)}
-              />
-            )}
-            <span className="portrait-mark" aria-hidden="true">
-              N
-            </span>
+            <img src="/images/film.jpg" alt="Coach Karim" />
             <span className="shot-label">{t('about.portrait')}</span>
           </div>
         </div>
