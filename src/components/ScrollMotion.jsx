@@ -32,6 +32,28 @@ export default function ScrollMotion() {
           )
         })
       })
+      if (document.querySelector('.coach-hero')) {
+        gsap.to('.coach-hero-photo', {
+          yPercent: isTouch ? -3 : -8,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.coach-hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.45,
+          },
+        })
+        gsap.to('.coach-hero-grid', {
+          yPercent: 16,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.coach-hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.5,
+          },
+        })
+      }
       ScrollTrigger.refresh()
     }).catch(() => {
       document.documentElement.classList.add('gsap-scroll-fallback')
