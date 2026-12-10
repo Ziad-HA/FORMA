@@ -45,7 +45,6 @@ export default function Footer() {
         <nav aria-label="Footer">
           <h3>{t('footer.quick')}</h3>
           <Link to="/#program">{t('nav.features')}</Link>
-          <Link to="/#results">{t('nav.results')}</Link>
           <Link to="/#feedback">{t('nav.feedback')}</Link>
           <Link to="/#packages">{t('nav.packages')}</Link>
           <Link to="/faq">{t('nav.faq')}</Link>
@@ -54,7 +53,6 @@ export default function Footer() {
         <nav aria-label="More">
           <h3>{t('footer.more')}</h3>
           <Link to="/about">{t('about.eyebrow')}</Link>
-          <Link to="/transformations">{t('tfp.eyebrow')}</Link>
           <Link to="/#calc">{t('calc.eyebrow').split(' /')[0]}</Link>
           <Link to="/#payment">{t('pay.eyebrow')}</Link>
         </nav>
