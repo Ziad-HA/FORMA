@@ -6,6 +6,7 @@ import CursorGlow from './components/CursorGlow'
 import Intro from './components/Intro'
 import Nav from './components/Nav'
 import ScrollProgress from './components/ScrollProgress'
+import ScrollMotion from './components/ScrollMotion'
 import Terms from './components/Terms'
 import About from './pages/About'
 import CalcPage from './pages/CalcPage'
@@ -80,6 +81,7 @@ function Layout() {
       <AnimatePresence>{agreed && !ready ? <Intro key="intro" onDone={finish} /> : null}</AnimatePresence>
       <CursorGlow />
       <ScrollProgress />
+      <ScrollMotion />
       <Nav />
       <main id="main">
         <Outlet />
