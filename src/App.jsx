@@ -12,7 +12,6 @@ import About from './pages/About'
 import CalcPage from './pages/CalcPage'
 import Faq from './pages/Faq'
 import Home from './pages/Home'
-import Transformations from './pages/Transformations'
 
 
 function introAlreadySeen() {
@@ -100,7 +99,6 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
           <Route path="faq" element={<Faq />} />
-          <Route path="transformations" element={<Transformations />} />
           <Route path="calc" element={<CalcPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
