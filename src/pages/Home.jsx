@@ -9,9 +9,8 @@ import Reveal, { RevealGroup, RevealItem } from '../components/Reveal'
 import SpotCard from '../components/SpotCard'
 import SplitText from '../components/SplitText'
 import StatsGrid from '../components/StatsGrid'
-import TransformCard from '../components/TransformCard'
 import { CHAT_TO } from '../config'
-import { PACKAGES, PROGRAMS, TRANSFORMATIONS, money } from '../data'
+import { PACKAGES, PROGRAMS, money } from '../data'
 import { t } from '../text'
 
 const STEPS = ['s1', 's2', 's3', 's4']
@@ -27,7 +26,6 @@ export default function Home() {
       <HowItWorks />
       <Packages />
       <Payment />
-      <TransformationsTeaser />
       <Feedback />
       <Updates />
       <CtaGym />
@@ -198,30 +196,6 @@ function Packages() {
           </SpotCard>
         ))}
       </RevealGroup>
-    </section>
-  )
-}
-
-function TransformationsTeaser() {
-  return (
-    <section className="section" id="results">
-      <div className="section-head">
-        <div>
-          <p className="eyebrow">{t('tf.eyebrow')}</p>
-          <SplitText text={t('tf.title')} />
-        </div>
-        <p className="lede muted">{t('tf.sub')}</p>
-      </div>
-      <Reveal className="transform-grid" delay={0.2} y={34}>
-        {TRANSFORMATIONS.map((item, i) => (
-          <TransformCard key={item.src} item={item} index={i} />
-        ))}
-      </Reveal>
-      <Reveal className="btn-row center" delay={0.1}>
-        <Link className="btn btn-ghost" to="/transformations">
-          {t('tf.all')} <Arrow />
-        </Link>
-      </Reveal>
     </section>
   )
 }
