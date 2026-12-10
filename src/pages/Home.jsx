@@ -11,18 +11,11 @@ import SplitText from '../components/SplitText'
 import StatsGrid from '../components/StatsGrid'
 import TransformCard from '../components/TransformCard'
 import { CHAT_TO } from '../config'
-import { FEEDBACK, PACKAGES, PROGRAMS, TRANSFORMATIONS, money } from '../data'
+import { PACKAGES, PROGRAMS, TRANSFORMATIONS, money } from '../data'
 import { t } from '../text'
 
 const STEPS = ['s1', 's2', 's3', 's4']
 
-// Fixed values (not random) so the hero renders the same every time.
-const EMBERS = Array.from({ length: 16 }, (_, i) => ({
-  left: `${(i * 37 + 8) % 100}%`,
-  '--s': `${3 + ((i * 5) % 6)}px`,
-  '--t': `${7 + ((i * 3) % 7)}s`,
-  '--w': `${-((i * 1.7) % 9)}s`,
-}))
 
 export default function Home() {
   return (
