@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { Arrow } from '../components/Arrow'
-import CoachScene from '../components/CoachScene'
 import { CHAT_TO } from '../config'
 
 export default function HomeHero() {
@@ -14,12 +13,15 @@ export default function HomeHero() {
       .then(({ gsap }) => {
         if (cancelled || !root.current) return
         ctx = gsap.context(() => {
-          gsap.fromTo('.coach-hero-kicker, .coach-hero-title > *, .coach-hero-copy, .coach-hero-actions, .coach-hero-proof',
-            { y: 28, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.85, stagger: 0.12, ease: 'power3.out', delay: 0.12 }
+          gsap.fromTo(
+            '.coach-hero-kicker, .coach-hero-title > *, .coach-hero-copy, .coach-hero-actions, .coach-hero-proof',
+            { y: 24, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: 'power3.out', delay: 0.1 }
           )
-          gsap.to('.coach-hero-orbit', { rotate: 360, duration: 36, repeat: -1, ease: 'none' })
-          gsap.to('.coach-hero-float', { y: -12, duration: 2.8, repeat: -1, yoyo: true, ease: 'sine.inOut' })
+          gsap.fromTo('.coach-hero-photo', { scale: 1.08, opacity: 0 }, {
+            scale: 1, opacity: 1, duration: 1.2, ease: 'power2.out', delay: 0.25,
+          })
+          gsap.to('.coach-hero-photo-glow', { opacity: 0.72, duration: 2.8, repeat: -1, yoyo: true, ease: 'sine.inOut' })
         }, root)
       })
       .catch(() => {
@@ -53,9 +55,10 @@ export default function HomeHero() {
             <span><b>03</b> REAL SUPPORT</span>
           </div>
         </div>
-        <div className="coach-hero-visual">
-          <div className="coach-hero-orbit" aria-hidden="true"><i /><i /><i /></div>
-          <div className="coach-hero-scene"><CoachScene /></div>
+        <div className="coach-hero-visual coach-hero-visual-photo">
+          <div className="coach-hero-photo-glow" aria-hidden="true" />
+          <div className="coach-hero-photo" role="img" aria-label="Athlete training in a modern gym" />
+          <div className="coach-hero-photo-caption"><span>01 / YOUR PLAN</span><b>TRAIN WITH PURPOSE.</b></div>
           <div className="coach-hero-float coach-float-top"><span className="float-icon">↗</span><div><b>YOUR GOAL</b><small>YOUR GAME PLAN</small></div></div>
           <div className="coach-hero-float coach-float-bottom"><span className="float-live" /><div><b>COACHING, NOT GUESSWORK</b><small>CONSISTENCY OVER QUICK FIXES</small></div></div>
           <div className="coach-hero-stamp">FORM<br/><strong>FOLLOWS</strong><br/>FOCUS.</div>
