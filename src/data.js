@@ -106,20 +106,6 @@ export const STATS = [
 
 export const SLOTS = ['07:00', '08:30', '12:00', '17:00', '18:30', '20:00']
 
-// One entry per photo in /public/results. Everything except `src` is optional
-// and only shown when filled in:
-//   name     — client name, e.g. 'Omar H.'
-//   age      — number
-//   weeks    — number
-//   startKg / endKg — numbers
-//   program  — e.g. 'Cut Clean'
-export const TRANSFORMATIONS = [
-  { src: '/results/tr1.jpg' },
-  { src: '/results/tr2.jpg' },
-  { src: '/results/tr3.jpg' },
-  { src: '/results/tr4.jpg' },
-]
-
 // Draft answers built from what the rest of the site already says. Edit them so they match how you really work.
 export const FAQ = [
   {
