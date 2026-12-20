@@ -1,12 +1,13 @@
 // Site content that is not plain page text. Edit the numbers, names and reviews here.
 
-// Prices are in Egyptian pounds. Change them here.
+// Sample prices in Egyptian pounds, billed per month (cadence below).
+// Package tags are tiers, not durations, so pricing reads consistently.
 export const money = (n) => `${n.toLocaleString('en-US')} EGP`
 
 export const PACKAGES = [
   {
     id: 'spark',
-    tag: '04 WEEKS',
+    tag: 'STARTER',
     name: 'Spark',
     price: 999,
     cadence: '/ month',
@@ -31,12 +32,12 @@ export const PACKAGES = [
       'Weekly programming updates',
       'Nutrition + steps + sleep',
       'Priority booking slots',
-      'WhatsApp / voice notes',
+      'Message / voice-note check-ins',
     ],
   },
   {
     id: 'elite',
-    tag: '12 WEEKS',
+    tag: 'PREMIUM',
     name: 'Elite',
     price: 3499,
     cadence: '/ month',
@@ -98,10 +99,10 @@ export const FEEDBACK = [
 
 // Each number counts up from 0 to `to` when it scrolls into view.
 export const STATS = [
-  { to: 240, suffix: '+', label: 'Clients coached' },
-  { to: 12, suffix: 'k+', label: 'Sessions delivered' },
-  { to: 94, suffix: '%', label: 'Still training at week 8' },
-  { to: 8, suffix: ' yrs', label: 'Years of experience' },
+  { to: 240, suffix: '+', label: 'Clients coached (sample)' },
+  { to: 12, suffix: 'k+', label: 'Sessions delivered (sample)' },
+  { to: 94, suffix: '%', label: 'Still training at week 8 (sample)' },
+  { to: 8, suffix: ' yrs', label: 'Years of experience (sample)' },
 ]
 
 export const SLOTS = ['07:00', '08:30', '12:00', '17:00', '18:30', '20:00']

@@ -7,7 +7,6 @@ import Intro from './components/Intro'
 import Nav from './components/Nav'
 import ScrollProgress from './components/ScrollProgress'
 import ScrollMotion from './components/ScrollMotion'
-import Terms from './components/Terms'
 import About from './pages/About'
 import CalcPage from './pages/CalcPage'
 import Faq from './pages/Faq'
@@ -18,14 +17,6 @@ function introAlreadySeen() {
   try {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true
     return sessionStorage.getItem('nobi-intro') === '1'
-  } catch {
-    return false
-  }
-}
-
-function termsAlreadyAccepted() {
-  try {
-    return localStorage.getItem('nobi-terms') === '1'
   } catch {
     return false
   }
@@ -54,16 +45,6 @@ function ScrollManager() {
 
 function Layout() {
   const [ready, setReady] = useState(introAlreadySeen)
-  const [agreed, setAgreed] = useState(termsAlreadyAccepted)
-
-  const accept = useCallback(() => {
-    try {
-      localStorage.setItem('nobi-terms', '1')
-    } catch {
-      /* storage unavailable */
-    }
-    setAgreed(true)
-  }, [])
 
   const finish = useCallback(() => {
     try {
@@ -76,8 +57,7 @@ function Layout() {
 
   return (
     <div className={ready ? 'site ready' : 'site'}>
-      <AnimatePresence>{!agreed ? <Terms key="terms" onAccept={accept} /> : null}</AnimatePresence>
-      <AnimatePresence>{agreed && !ready ? <Intro key="intro" onDone={finish} /> : null}</AnimatePresence>
+      <AnimatePresence>{!ready ? <Intro key="intro" onDone={finish} /> : null}</AnimatePresence>
       <CursorGlow />
       <ScrollProgress />
       <ScrollMotion />

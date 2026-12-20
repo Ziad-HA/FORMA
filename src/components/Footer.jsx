@@ -69,7 +69,7 @@ export default function Footer() {
         </div>
       </div>
       <p className="footer-copy">
-        © {new Date().getFullYear()} FORMA. {t('footer.rights')} Demo project with sample data.
+        © {new Date().getFullYear()} FORMA. {t('footer.rights')} Concept / sample project — coach profile, stats, reviews, pricing and checkout are illustrative; no real coaching, chat, or payment is offered here.
       </p>
     </footer>
   )

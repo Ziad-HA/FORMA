@@ -30,13 +30,17 @@ export default function HomeHero() {
           </p>
           <div className="fh-actions fh-in">
             <Link className="fh-btn fh-btn-main" to="/#packages">Start your plan <Arrow /></Link>
-            <Link className="fh-btn fh-btn-ghost" to={CHAT_TO}>Chat on WhatsApp</Link>
+            <Link className="fh-btn fh-btn-ghost" to={CHAT_TO}>Demo notice</Link>
           </div>
           <ul className="fh-points fh-in">
             <li>Personal plan</li>
             <li>Form reviews</li>
             <li>Weekly check-ins</li>
           </ul>
+          <p className="muted fh-in" style={{ marginTop: '1rem', fontSize: '0.9rem' }}>
+            Concept / sample project — coach, stats, reviews and checkout are
+            illustrative demo content.
+          </p>
         </div>
         <div className="fh-visual">
           <figure className="fh-photo">

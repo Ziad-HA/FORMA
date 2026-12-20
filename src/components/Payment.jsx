@@ -63,6 +63,11 @@ export default function Payment() {
           <p className="lede muted" style={{ marginTop: '1rem' }}>
             {t('pay.sub')}
           </p>
+          <p id="demo-notice" className="lede muted" style={{ marginTop: '1rem' }}>
+            <strong>Demo checkout — no real payment.</strong> Chat is disabled in
+            this concept project; the cards below are sample UI only, and no
+            money, booking, or plan activation happens here.
+          </p>
         </div>
       </div>
 
@@ -109,7 +114,7 @@ export default function Payment() {
         <RevealItem className="pay-or">{t('pay.or')}</RevealItem>
         <RevealItem className="pay-out-alt">
           <p className="muted">{t('pay.out.alt')}</p>
-          <a className="pay-wa" href={CHAT_TO} target="_blank" rel="noreferrer">
+          <a className="pay-wa" href={CHAT_TO}>
             <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 20.5l1.6-5.3A8.4 8.4 0 1 1 21 11.5Z" />
             </svg>
