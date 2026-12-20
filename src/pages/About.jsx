@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Arrow } from '../components/Arrow'
 import Reveal, { RevealGroup } from '../components/Reveal'
@@ -10,6 +11,8 @@ const VALUES = ['v1', 'v2', 'v3']
 const STEPS = ['s1', 's2', 's3', 's4']
 
 export default function About() {
+  const [activeValue, setActiveValue] = useState(1)
+  const [activeStep, setActiveStep] = useState(1)
   return (
     <>
       <section className="page-hero">
@@ -67,9 +70,9 @@ export default function About() {
             <h2>{t('about.values.title')}</h2>
           </div>
         </Reveal>
-        <RevealGroup className="value-grid" stagger={0.14}>
+        <RevealGroup className="value-grid fan-deck" stagger={0.14}>
           {VALUES.map((v, i) => (
-            <SpotCard key={v}>
+            <SpotCard key={v} fanIndex={i} fanTotal={VALUES.length} active={activeValue === i} onActivate={() => setActiveValue(i)}>
               <span className="spot-num">0{i + 1}</span>
               <h3>{t(`about.${v}.title`)}</h3>
               <p className="muted">{t(`about.${v}.text`)}</p>
@@ -85,9 +88,9 @@ export default function About() {
             <h2>{t('about.how.title')}</h2>
           </div>
         </Reveal>
-        <RevealGroup className="program-grid" stagger={0.14}>
+        <RevealGroup className="program-grid fan-deck" stagger={0.14}>
           {STEPS.map((s, i) => (
-            <SpotCard key={s}>
+            <SpotCard key={s} fanIndex={i} fanTotal={STEPS.length} active={activeStep === i} onActivate={() => setActiveStep(i)}>
               <span className="spot-num">0{i + 1}</span>
               <h3>{t(`about.${s}.title`)}</h3>
               <p className="muted">{t(`about.${s}.text`)}</p>

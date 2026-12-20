@@ -7,10 +7,10 @@ import { RevealGroup, RevealItem } from './Reveal'
 export default function StatsGrid() {
   return (
     <RevealGroup className="stats-grid" stagger={0.16} aria-label={t('stats.aria')}>
-      {STATS.map((s) => (
+      {STATS.map((s, i) => (
         <RevealItem className="stat" key={s.label}>
           <strong>
-            <CountUp to={s.to} suffix={s.suffix} />
+            <CountUp to={s.to} suffix={s.suffix} delay={i * 0.14} />
           </strong>
           <span>{s.label}</span>
         </RevealItem>

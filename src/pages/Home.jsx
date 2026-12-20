@@ -98,6 +98,7 @@ function Technique() {
 }
 
 function Programs() {
+  const [active, setActive] = useState(1)
   return (
     <section className="section" id="program">
       <div className="section-head">
@@ -106,9 +107,15 @@ function Programs() {
           <SplitText text={t('programs.title')} />
         </div>
       </div>
-      <RevealGroup className="program-grid" stagger={0.13}>
-        {PROGRAMS.map((p) => (
-          <SpotCard key={p.code}>
+      <RevealGroup className="program-grid fan-deck" stagger={0.13}>
+        {PROGRAMS.map((p, i) => (
+          <SpotCard
+            key={p.code}
+            fanIndex={i}
+            fanTotal={PROGRAMS.length}
+            active={active === i}
+            onActivate={() => setActive(i)}
+          >
             <span className="spot-num">{p.code}</span>
             <span className="spot-pill">{p.weeks}</span>
             <h3>{p.title}</h3>
@@ -152,6 +159,7 @@ function HowItWorks() {
 }
 
 function Packages() {
+  const [active, setActive] = useState(1)
   return (
     <section className="section" id="packages">
       <div className="section-head">
@@ -161,9 +169,16 @@ function Packages() {
         </div>
         <p className="lede muted">{t('packages.copy')}</p>
       </div>
-      <RevealGroup className="pack-grid" stagger={0.15}>
-        {PACKAGES.map((p) => (
-          <SpotCard className={p.featured ? 'pack featured' : 'pack'} key={p.id}>
+      <RevealGroup className="pack-grid fan-deck" stagger={0.15}>
+        {PACKAGES.map((p, i) => (
+          <SpotCard
+            className={p.featured ? 'pack featured' : 'pack'}
+            key={p.id}
+            fanIndex={i}
+            fanTotal={PACKAGES.length}
+            active={active === i}
+            onActivate={() => setActive(i)}
+          >
             <p className="tag">{p.tag}</p>
             <h3>{p.name}</h3>
             <p className="price">
